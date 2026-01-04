@@ -14,9 +14,9 @@ Chrome Web Store link:
 
 **Seamlessly integrates with any Steam profile, displaying Dota 2 stats directly on the profile page.**
 
-<img src="images/dota_stats_steam.gif" width="740"/>
+<img src="images/dota2_stats_steam_v2.gif" width="740"/>
 
-![alt text](https://i.imgur.com/YOXMxj3.png)
+<!-- ![alt text](https://i.imgur.com/YOXMxj3.png) -->
 
 
 - Matches

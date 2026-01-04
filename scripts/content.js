@@ -100,18 +100,21 @@ function updateDotaStatsDOM(data) {
   const textNode = document.createElement("div");
   textNode.id = "dotastats";
   let bestHeroHtml = "";
-  data?.bestHeroes?.find((item) => {
-    bestHeroHtml += `<div class="game_info_achievement dota_stats_best_hero item_showcase_item" data-tooltip-text="${
-      item.hero.displayName
-    } winrate: ${item.winrate.toFixed(1)}%">
-      <a href="#">
-      <img class="dota_stats_img" src="https://cdn.stratz.com/images/dota2/heroes/${
-        item.hero.shortName
-      }_horz.png">
-      </a>
-    </div>
-     `;
-  });
+  if (data?.bestHeroes && Array.isArray(data.bestHeroes)) {
+    data.bestHeroes.forEach((item) => {
+      if (item?.hero?.displayName && item?.hero?.shortName) {
+        const heroName = item.hero.displayName;
+        const heroShortName = item.hero.shortName;
+        const winrate = item.winrate ? item.winrate.toFixed(1) : '0.0';
+        bestHeroHtml += `<div class="game_info_achievement dota_stats_best_hero item_showcase_item" data-tooltip-text="${heroName} - Winrate: ${winrate}%">
+          <a href="https://stratz.com/players/${steamID}" target="_blank">
+            <img class="dota_stats_img" src="https://cdn.stratz.com/images/dota2/heroes/${heroShortName}_horz.png" alt="${heroName}">
+          </a>
+        </div>`;
+      }
+    });
+  }
+  
   textNode.innerHTML = `
   <div data-panel="{&quot;type&quot;:&quot;PanelGroup&quot;}" class="profile_customization">
 		<div class="profile_customization_header">Dota 2 Stats</div>
@@ -128,7 +131,7 @@ function updateDotaStatsDOM(data) {
               ${
                 medalImage
                   ? ` <a target="_blank" href="https://stratz.com/players/${steamID}">
-                        <img src="${medalImage}">
+                        <img src="${medalImage}" class="medal-image">
                       </a>
                 `
                   : ""
@@ -136,14 +139,14 @@ function updateDotaStatsDOM(data) {
               ${
                 leaderboardMedalImage
                   ? `
-                    <img src="${leaderboardMedalImage}" alt="Leaderboard Medal Image">
+                    <img src="${leaderboardMedalImage}" alt="Leaderboard Medal Image" class="leaderboard-medal-image">
                   `
                   : ""
               }
 					  </div>
 					<div class="favoritegroup_content dota_stats_favoritegroup_content">
 							<div class="favoritegroup_namerow ellipsis dota_stats_favoritegroup_namerow">
-								<a class="favoritegroup_name" target="_blank" href="https://stratz.com/players/${steamID}">
+								<a class="favoritegroup_name whiteLink" target="_blank" href="https://stratz.com/players/${steamID}">
                 ${playerName} 
                 ${proSVG} 
                 ${anonymousSVG}
@@ -164,7 +167,7 @@ function updateDotaStatsDOM(data) {
                     : ""
                 }
                 ${
-                  isDotaplus
+                  !isDotaplus
                     ? `<img class="dota_stats_dotaplus" data-tooltip-text="Subscriber Dota Plus"  src="https://cdn.stratz.com/images/dota2/plus/logo.png">`
                     : ""
                 }
@@ -183,8 +186,8 @@ function updateDotaStatsDOM(data) {
                 ${
                   bestHeroHtml
                     ? `
-                  <div class="favoritegroup_description">
-                    <div class="label">Best Heros:</div>
+                  <div class="favoritegroup_description showcase_content_bg">
+                    <div class="label">Best Heroes:</div>
                     <div class="achievement_icons">
                       ${bestHeroHtml}
                     </div>				
@@ -193,14 +196,14 @@ function updateDotaStatsDOM(data) {
                     : ""
                 }
                
-							<div class="favoritegroup_stats showcase_stats_row">
+							<div class="favoritegroup_stats showcase_content_bg showcase_stats_row">
                   <div class="showcase_stat">
-                    <div class="value">${data.matchCount}</div>
+                    <div class="value">${data.matchCount.toLocaleString()}</div>
                     <div class="label">Matches</div>
                   </div>
                   <div class="showcase_stat favoritegroup_ingame">
-                    <div class="value"style="color: ${
-                      winRate < 50 ? "red" : "green"
+                    <div class="value" style="color: ${
+                      winRate < 50 ? "#ff4444" : winRate >= 60 ? "#4CAF50" : "#66BB6A"
                     };">${winRate.toFixed(2)}%</div>
                     <div class="label">Win Rate</div>
                   </div>
@@ -208,7 +211,7 @@ function updateDotaStatsDOM(data) {
                       <div class="value">
                       ${
                         data.firstMatchDate
-                          ? new Date(data.firstMatchDate).toLocaleDateString()
+                          ? new Date(data.firstMatchDate).toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' })
                           : "N/A"
                       }
                       </div>

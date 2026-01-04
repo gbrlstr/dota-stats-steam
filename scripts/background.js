@@ -221,7 +221,7 @@ function processAndSendMessage(data, type) {
 function processGraphQLPlayer() {
   // Add best heroes data to processedData if available
   if (playerBestHeroes && processedData) {
-    processedData.bestHeroes = playerBestHeroes.slice(0, 5);
+    processedData.bestHeroes = playerBestHeroes.slice(0, 7);
     
     // Calculate winrate for each hero
     if (processedData.bestHeroes) {

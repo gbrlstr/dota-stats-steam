@@ -1,11 +1,17 @@
 .medal-image,
 .leaderboard-medal-image {
-  width: 110px;
-  height: 110px;
-  margin-left: -150px;
+  /* width: 110px; */
+  /* height: 110px; */
+  /* margin-left: -150px; */
   margin-bottom: 5px;
   z-index: 1;
 }
+
+.favoritegroup_avatar:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
 
 .dotastats_namerow {
   padding-top: 20px !important;
@@ -40,7 +46,6 @@
   border-radius: 9px !important;
   border-color: black !important;
   align-items: center !important;
-
   left: -19%;
   top: 73%;
   transform: translate(-50%, -50%);
@@ -50,10 +55,10 @@
 
 .editor {
   color: grey;
+}
 
-  a {
-    color: grey;
-  }
+.editor a {
+  color: grey;
 }
 
 .dotastats_stats_row2 {
@@ -103,16 +108,19 @@
 
 .dota_stats_img {
   margin: 2px 0px 0px 2px;
-  width: 45px !important;
-  height: 45px !important;
+  width: 46px !important;
+  height: 46px !important;
   object-fit: cover;
   object-position: center;
+  border-radius: 2px;
 }
 
 .dota_stats_dotaplus {
   position: relative;
-  width: 42px;
-  margin-left: 15px;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  vertical-align: middle;
   cursor: help;
 }
 
@@ -122,8 +130,15 @@
 
 .dota_stats_favoritegroup_namerow {
   display: flex;
-  justify-items: center;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.dota_stats_favoritegroup_namerow .favoritegroup_name {
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .dota_stats_battlepass {
@@ -133,7 +148,10 @@
 
 .dota_stats_dotalevel {
   max-width: 100%;
-  height: 45px;
+  height: 32px;
+  margin-left: 8px;
+  vertical-align: middle;
+  cursor: help;
 }
 
 .dota_stats_battlepass_level {
@@ -153,7 +171,7 @@
   -moz-letter-spacing: 0.0083em;
   -ms-letter-spacing: 0.0083em;
   letter-spacing: 0.0083em;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 24px;
   font-weight: 700;
   color: hsl(187, 31%, 73%);
@@ -173,10 +191,48 @@
   vertical-align: middle;
 }
 
+/* Melhorias sutis nas estatísticas */
+.showcase_stats_row .showcase_stat .value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.showcase_stats_row .showcase_stat .label {
+  font-size: 12px;
+  color: #8f98a0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Melhorias nos heróis */
+.achievement_icons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dota_stats_best_hero:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
 @media screen and (max-width: 480px) {
   .custom-star-image {
     left: 0px !important;
     top: 83px !important;
     margin-left: -8px !important;
+  }
+  
+  .medal-image,
+  .leaderboard-medal-image {
+    width: 90px;
+    height: 90px;
+    margin-left: -120px;
+  }
+  
+  .custom-star-image {
+    width: 90px !important;
+    height: 90px !important;
   }
 }
